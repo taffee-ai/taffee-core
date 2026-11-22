@@ -1,0 +1,33 @@
+# Service catalog for the Context pillar. Source of truth for which services exist.
+# infra/compose.yaml runs each service under the compose service named by compose_service
+# (decision D-011). graphdb is the graph store's Neo4j implementation, profile neo4j (D-012).
+version: 1
+pillar: context
+repo: taffee-context
+services:
+  - name: graphdb
+    kind: database
+    compose_service: graphdb
+    image: neo4j:5.26.0-community
+    ports: [17474, 17687]
+    writes: owner
+    needs: []
+  - name: ingestion
+    kind: service
+    compose_service: ingestion
+    build: taffee-context/Dockerfile.ingest
+    port: 8790
+    types: [code]             # docs, tables, logs, pdf, unknown are accepted by the CLI but not built yet
+    client: aicore-ingest     # submits jobs; runs on a person's machine, not in the stack
+    writes: true
+    neo4j_access: read-write
+    needs: [graphdb]
+  - name: mcp
+    kind: service
+    compose_service: mcp
+    build: taffee-context/context/serving/mcp
+    port: 8765
+    client: aicore-mcp        # query client; runs on a person's machine, not in the stack
+    writes: false
+    neo4j_access: read-only    # not yet enforced: the stack connects as the Neo4j admin user (see D-003)
+    needs: [graphdb]

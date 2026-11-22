@@ -1,0 +1,42 @@
+# slop/ folders are local brainstorming only and are never committed, at any depth.
+slop/
+
+# Local working notes and agent coordination state, never committed.
+scratch/
+mailbox/
+
+# Local agent instructions and tool state, never committed.
+AGENTS.md
+CLAUDE.md
+.codex/
+
+# Environment and secrets (should never be committed)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.pfx
+.aws/
+.ssh/
+.netrc
+
+# Local dependencies and caches
+/node_modules/
+/.venv/
+__pycache__/
+*.pyc
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Empty mount point Compose creates when INGEST_REPOS_DIR is not set.
+.no-repos/
+
+# .maildepot/ — maildepot's lib/, copied in by init.mjs so agents run it
+# from inside the workspace. Regenerated on every init; never committed.
+.maildepot/

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" role="img" aria-label="76% of enterprise AI solutions were purchased and 24% built internally."><style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.bg{fill:#fcfcfb}.t1{fill:#0b0b0b}.t2{fill:#52514e}.mu{fill:#898781}
+.grid{stroke:#e1e0d9;stroke-width:1}.base{stroke:#c3c2b7;stroke-width:1}
+.cur{fill:#2a78d6}.prev{fill:#898781}.alt{fill:#eb6834}.conn{stroke:#c3c2b7;stroke-width:2}
+.ring{stroke:#fcfcfb;stroke-width:2}.in{fill:#ffffff}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19}.t1{fill:#f0efec}.t2{fill:#c3c2b7}
+.grid{stroke:#2c2c2a}.base{stroke:#383835}
+.cur{fill:#3987e5}.alt{fill:#d95926}.conn{stroke:#52514e}.ring{stroke:#1a1a19}}
+</style><rect class="bg" width="720" height="190" rx="8"/><text x="24" y="32" class="t1" font-size="17" text-anchor="start" font-weight="600">Most enterprise AI is bought, not built</text><text x="24" y="54" class="t2" font-size="13" text-anchor="start" font-weight="400">Share of enterprise AI solutions, 2025: the estate spans many vendors</text><rect class="cur" x="24" y="80" width="509.72" height="28" rx="4"/><rect class="alt" x="535.72" y="80" width="160.27999999999997" height="28" rx="4"/><text x="34" y="99" class="in" font-size="13" text-anchor="start" font-weight="600">76%</text><text x="545.72" y="99" class="in" font-size="13" text-anchor="start" font-weight="600">24%</text><rect class="cur" x="24" y="129" width="10" height="10" rx="2"/><text x="40" y="138" class="t2" font-size="12" text-anchor="start" font-weight="400">Purchased</text><rect class="alt" x="113" y="129" width="10" height="10" rx="2"/><text x="129" y="138" class="t2" font-size="12" text-anchor="start" font-weight="400">Built internally</text><text x="24" y="174" class="mu" font-size="11" text-anchor="start" font-weight="400">Source: Menlo Ventures, 2025: The State of Generative AI in the Enterprise [1]</text></svg>

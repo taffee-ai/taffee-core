@@ -1,0 +1,14 @@
+# Local development override: builds the pillar images from source.
+# Expects taffee-core and taffee-context checked out side by side in the same parent folder.
+# The images also need the shared base image, built once from the taffee-context folder:
+#   docker build -f Dockerfile.base -t taffee-base:dev .
+services:
+  ingestion:
+    build:
+      context: ../../taffee-context
+      dockerfile: Dockerfile.ingest
+
+  mcp:
+    build:
+      context: ../../taffee-context
+      dockerfile: context/serving/mcp/Dockerfile
