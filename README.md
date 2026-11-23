@@ -2,7 +2,16 @@
 
 **TAFFEE** (The Agent Factory Framework for Enterprise Enablement), called Taffee from here on, is an open framework for enterprise AI: shared organizational context, reusable AI capabilities and tools, governed execution, and verified outcomes.
 
-This is `taffee-core`, the umbrella repository. It holds the architecture, the roadmap, the cross-pillar decisions, the service catalog, and the stack definition. The pillars live in their own repositories.
+**Taffee is made of several repositories**, all in the [taffee-ai](https://github.com/taffee-ai) GitHub organization. This one, `taffee-core`, is the umbrella: it holds the architecture, the roadmap, the cross-pillar decisions, the service catalog, and the stack definition. Each pillar lives in its own repository:
+
+- [taffee-core](https://github.com/taffee-ai/taffee-core): the umbrella (this repository)
+- [taffee-context](https://github.com/taffee-ai/taffee-context): Context
+- [taffee-capabilities](https://github.com/taffee-ai/taffee-capabilities): Capabilities and Tools
+- [taffee-governance](https://github.com/taffee-ai/taffee-governance): Governance and Security
+- [taffee-orchestrator](https://github.com/taffee-ai/taffee-orchestrator): Orchestration and Runtime
+- [taffee-telemetry](https://github.com/taffee-ai/taffee-telemetry): Telemetry
+
+For now, `taffee-core` is the only public repository. The others are being cleaned up and will be made public one by one; until then their links will not open. Where each one stands is in [Repositories](#repositories) below.
 
 **Status: early implementation.** The Context pillar is built in part: code graph extraction, semantic code chunks, an ingestion service, and a read-only MCP server. The Capabilities pillar has a reviewed library. Governance has a reviewed design and no implementation. Orchestration is not started. Everything beyond that is a plan, not an implementation claim.
 
