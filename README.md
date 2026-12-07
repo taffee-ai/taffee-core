@@ -1,5 +1,7 @@
 # Taffee
 
+[![GitHits index status](https://index.githits.dev/badge/repositories/github.com/taffee-ai/taffee-core/index-status.svg)](https://index.githits.dev/repositories/github.com/taffee-ai/taffee-core/)
+
 **TAFFEE** (The Agent Factory Framework for Enterprise Enablement), called Taffee from here on, is an open framework for enterprise AI: shared organizational context, reusable AI capabilities and tools, governed execution, and verified outcomes.
 
 **Taffee is made of several repositories**, all in the [taffee-ai](https://github.com/taffee-ai) GitHub organization. This one, `taffee-core`, is the umbrella: it holds the architecture, the roadmap, the cross-pillar decisions, the service catalog, and the stack definition. Each pillar lives in its own repository:
@@ -11,9 +13,9 @@
 - [taffee-orchestrator](https://github.com/taffee-ai/taffee-orchestrator): Orchestration and Runtime
 - [taffee-telemetry](https://github.com/taffee-ai/taffee-telemetry): Telemetry
 
-For now, `taffee-core` is the only public repository. The others are being cleaned up and will be made public one by one; until then their links will not open. Where each one stands is in [Repositories](#repositories) below.
+`taffee-core`, `taffee-context`, `taffee-capabilities`, and `taffee-orchestrator` are public. `taffee-governance` and `taffee-telemetry` are not public yet. Where each pillar stands is in [Repositories](#repositories) below.
 
-**Status: early implementation.** The Context pillar is built in part: code graph extraction, semantic code chunks, an ingestion service, and a read-only MCP server. The Capabilities pillar has a reviewed library. Governance has a reviewed design and no implementation. Orchestration is not started. Everything beyond that is a plan, not an implementation claim.
+**Status: early implementation.** The Context pillar is built in part: code graph extraction, semantic code chunks, an ingestion service, and a read-only MCP server. The Capabilities pillar has a registry service and a reviewed library. Governance has a reviewed design and no implementation. Orchestration has an early service and work manifests; see the [orchestrator status](https://github.com/taffee-ai/taffee-orchestrator#status). Everything beyond that is a plan, not an implementation claim.
 
 ## Target architecture (aspirational)
 
@@ -45,9 +47,9 @@ The full argument and its market evidence are in the [rationale](docs/background
 |---|---|---|
 | `taffee-core` (this one) | Umbrella: architecture, roadmap, decisions, catalog, stack | Documents and the stack definition |
 | `taffee-context` | Context: sources, evidence, retrieval | Built in part: code graph, semantic chunks, ingestion service, read-only MCP server |
-| `taffee-capabilities` | Capabilities and Tools: discover, qualify, reuse | Library built and reviewed; service form not built |
+| `taffee-capabilities` | Capabilities and Tools: discover, qualify, reuse | Registry service and library built; see its [README](https://github.com/taffee-ai/taffee-capabilities) for limits |
 | `taffee-governance` | Governance and Security: identity, policy, audit | Design and contract test vectors; nothing implemented |
-| `taffee-orchestrator` | Orchestration and Runtime | Not started; created once it has code |
+| `taffee-orchestrator` | Orchestration and Runtime | Early service and work manifests built and tested; see its [status](https://github.com/taffee-ai/taffee-orchestrator#status) |
 | `taffee-telemetry` | Telemetry: the shared contract, test receiver and Collector (D-014) | Integration plan under review; nothing built |
 
 ## How the target maps to the repositories
@@ -58,14 +60,14 @@ How to read the target architecture figure (above) against the pillars and the r
 |---|---|---|
 | Client / Agent | Consumers: IDEs, CLIs, applications, self-running agents | Context already serves a read-only MCP surface to such clients |
 | AI Gateway | Governance and Security, `taffee-governance`: an external, pinned, container-hosted gateway | Design only; no gateway is built or chosen |
-| Agent Orchestrator (plan, authorize, execute, observe, evaluate) | Orchestration, `taffee-orchestrator` | Not started |
+| Agent Orchestrator (plan, authorize, execute, observe, evaluate) | Orchestration, `taffee-orchestrator` | Early service and work manifests built; the full governed loop is not complete |
 | Context Layer | Context, `taffee-context` | Built in part: code graph, semantic chunks, ingestion, read-only MCP server |
-| Capability Registry | Capabilities and Tools, `taffee-capabilities` | A library is built and reviewed: manifests, digests, labels and evidence, revocation client, call-time validation, sandbox interface, call records, verification command. The service form is not built |
+| Capability Registry | Capabilities and Tools, `taffee-capabilities` | A registry service and library are built: manifests, digests, evidence-based labels, revocation, admission, search and resolve, and sandboxed tool calls. See the [deployment limits](https://github.com/taffee-ai/taffee-capabilities#deployment-notes) |
 | Policy & Governance | Governance and Security, `taffee-governance` | Design written and reviewed in part; nothing implemented |
-| Enterprise Tools & Data | Tools in `taffee-capabilities`, and the enterprise's own systems | Four built-in tools are tested; service-mode and credentialed tools are not built |
+| Enterprise Tools & Data | Tools in `taffee-capabilities`, and the enterprise's own systems | Four built-in tools are tested; the registry can run tools in its container sandbox. Credentialed enterprise tools are not built |
 | Model Router and Model Providers | No home assigned; outside the capabilities pillar | Not started |
 | Observability & Telemetry | Telemetry, `taffee-telemetry` (D-014). Audit stays with the call records in capabilities and the decision records in governance, joined by call identifiers | Record formats designed; the telemetry stack is not. See the [OpenTelemetry plan](https://github.com/taffee-ai/taffee-telemetry/blob/main/docs/integration-plan.md) (proposal) |
-| Response to Client | Orchestrator | Not started |
+| Response to Client | Orchestrator | The early service returns work status; the full target response path is not complete |
 
 What the figure asks of the design, which the pillar documents already hold to: nothing runs without an authorization decision; what runs is what was qualified; a revoked capability stops within a bound; credentials are short-lived and single-use; and every call leaves a record that holds references, not content.
 ## Runtime view
@@ -99,7 +101,9 @@ The folders under `infra/services/` and `infra/pillars/` document each part and 
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Report security issues privately, as described in [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Licence
 

@@ -2,6 +2,10 @@
 
 Thank you for your interest. Taffee is meant to be built by the people who use it: engineers inside enterprises, vendors and their partners, and the open-source community.
 
+## Pull requests are closed for now
+
+Taffee does not accept pull requests from outside the project yet. You are welcome to clone or fork the repository, read it and run it, but only project collaborators can open pull requests. Outside contributions will open once the Contributor License Agreement is published (see [Licence](#licence)).
+
 ## What lives in this repository
 
 `taffee-core` is the umbrella repository. It holds the architecture, the roadmap, the cross-pillar decisions, the service catalog and the infrastructure that hosts the services. The code for each pillar lives in that pillar's own repository (see the [README](README.md#repositories)).
@@ -15,6 +19,8 @@ Thank you for your interest. Taffee is meant to be built by the people who use i
 | A pillar's code, tests or Dockerfiles | That pillar's repository |
 
 ## Ways to contribute
+
+Once outside contributions open, these are the ways in. Until then, pull requests come from project collaborators only.
 
 - **Open an issue** to report a problem, ask a question, or propose a change before writing it.
 - **Open a pull request** for documentation fixes and small, focused changes. For anything larger, start with an issue so the approach can be agreed first.
